@@ -1,0 +1,217 @@
+import { PrismaService } from '../../prisma/prisma.service';
+import { CreateAppointmentDto } from './dto/create-appointment.dto';
+import { UpdateAppointmentDto } from './dto/update-appointment.dto';
+export declare class AppointmentsService {
+    private prisma;
+    constructor(prisma: PrismaService);
+    create(createAppointmentDto: CreateAppointmentDto): Promise<{
+        patient: {
+            email: string | null;
+            firstName: string;
+            lastName: string;
+            id: string;
+            status: import(".prisma/client").$Enums.PatientStatus;
+            createdAt: Date;
+            updatedAt: Date;
+            phone: string | null;
+            dateOfBirth: Date | null;
+            gender: import(".prisma/client").$Enums.Gender | null;
+            address: string | null;
+            condition: string | null;
+            createdById: string;
+            patientId: string;
+            lastVisit: Date | null;
+        };
+        doctor: {
+            username: string;
+            password: string;
+            email: string | null;
+            firstName: string | null;
+            lastName: string | null;
+            role: import(".prisma/client").$Enums.UserRole;
+            department: string | null;
+            addedBy: string | null;
+            tenantId: string | null;
+            id: string;
+            status: import(".prisma/client").$Enums.UserStatus;
+            createdAt: Date;
+            updatedAt: Date;
+        };
+    } & {
+        id: string;
+        status: import(".prisma/client").$Enums.AppointmentStatus;
+        createdAt: Date;
+        updatedAt: Date;
+        patientId: string;
+        doctorId: string;
+        date: Date;
+        time: string;
+        type: import(".prisma/client").$Enums.AppointmentType;
+        reason: string | null;
+        duration: number;
+        notes: string | null;
+    }>;
+    findAll(date?: string, doctorId?: string, patientId?: string): Promise<({
+        patient: {
+            email: string | null;
+            firstName: string;
+            lastName: string;
+            id: string;
+            status: import(".prisma/client").$Enums.PatientStatus;
+            createdAt: Date;
+            updatedAt: Date;
+            phone: string | null;
+            dateOfBirth: Date | null;
+            gender: import(".prisma/client").$Enums.Gender | null;
+            address: string | null;
+            condition: string | null;
+            createdById: string;
+            patientId: string;
+            lastVisit: Date | null;
+        };
+        doctor: {
+            username: string;
+            password: string;
+            email: string | null;
+            firstName: string | null;
+            lastName: string | null;
+            role: import(".prisma/client").$Enums.UserRole;
+            department: string | null;
+            addedBy: string | null;
+            tenantId: string | null;
+            id: string;
+            status: import(".prisma/client").$Enums.UserStatus;
+            createdAt: Date;
+            updatedAt: Date;
+        };
+    } & {
+        id: string;
+        status: import(".prisma/client").$Enums.AppointmentStatus;
+        createdAt: Date;
+        updatedAt: Date;
+        patientId: string;
+        doctorId: string;
+        date: Date;
+        time: string;
+        type: import(".prisma/client").$Enums.AppointmentType;
+        reason: string | null;
+        duration: number;
+        notes: string | null;
+    })[]>;
+    findOne(id: string): Promise<{
+        patient: {
+            email: string | null;
+            firstName: string;
+            lastName: string;
+            id: string;
+            status: import(".prisma/client").$Enums.PatientStatus;
+            createdAt: Date;
+            updatedAt: Date;
+            phone: string | null;
+            dateOfBirth: Date | null;
+            gender: import(".prisma/client").$Enums.Gender | null;
+            address: string | null;
+            condition: string | null;
+            createdById: string;
+            patientId: string;
+            lastVisit: Date | null;
+        };
+        doctor: {
+            username: string;
+            password: string;
+            email: string | null;
+            firstName: string | null;
+            lastName: string | null;
+            role: import(".prisma/client").$Enums.UserRole;
+            department: string | null;
+            addedBy: string | null;
+            tenantId: string | null;
+            id: string;
+            status: import(".prisma/client").$Enums.UserStatus;
+            createdAt: Date;
+            updatedAt: Date;
+        };
+    } & {
+        id: string;
+        status: import(".prisma/client").$Enums.AppointmentStatus;
+        createdAt: Date;
+        updatedAt: Date;
+        patientId: string;
+        doctorId: string;
+        date: Date;
+        time: string;
+        type: import(".prisma/client").$Enums.AppointmentType;
+        reason: string | null;
+        duration: number;
+        notes: string | null;
+    }>;
+    update(id: string, updateAppointmentDto: UpdateAppointmentDto): Promise<{
+        patient: {
+            email: string | null;
+            firstName: string;
+            lastName: string;
+            id: string;
+            status: import(".prisma/client").$Enums.PatientStatus;
+            createdAt: Date;
+            updatedAt: Date;
+            phone: string | null;
+            dateOfBirth: Date | null;
+            gender: import(".prisma/client").$Enums.Gender | null;
+            address: string | null;
+            condition: string | null;
+            createdById: string;
+            patientId: string;
+            lastVisit: Date | null;
+        };
+        doctor: {
+            username: string;
+            password: string;
+            email: string | null;
+            firstName: string | null;
+            lastName: string | null;
+            role: import(".prisma/client").$Enums.UserRole;
+            department: string | null;
+            addedBy: string | null;
+            tenantId: string | null;
+            id: string;
+            status: import(".prisma/client").$Enums.UserStatus;
+            createdAt: Date;
+            updatedAt: Date;
+        };
+    } & {
+        id: string;
+        status: import(".prisma/client").$Enums.AppointmentStatus;
+        createdAt: Date;
+        updatedAt: Date;
+        patientId: string;
+        doctorId: string;
+        date: Date;
+        time: string;
+        type: import(".prisma/client").$Enums.AppointmentType;
+        reason: string | null;
+        duration: number;
+        notes: string | null;
+    }>;
+    remove(id: string): Promise<{
+        id: string;
+        status: import(".prisma/client").$Enums.AppointmentStatus;
+        createdAt: Date;
+        updatedAt: Date;
+        patientId: string;
+        doctorId: string;
+        date: Date;
+        time: string;
+        type: import(".prisma/client").$Enums.AppointmentType;
+        reason: string | null;
+        duration: number;
+        notes: string | null;
+    }>;
+    getStats(): Promise<{
+        total: number;
+        pending: number;
+        confirmed: number;
+        videoConsults: number;
+        inPerson: number;
+    }>;
+    getAvailableSlots(doctorId: string, date: string): Promise<string[]>;
+}

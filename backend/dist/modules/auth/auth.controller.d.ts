@@ -1,0 +1,42 @@
+import { AuthService } from './auth.service';
+import { LoginDto } from './dto/login.dto';
+import { RegisterDto } from './dto/register.dto';
+export declare class AuthController {
+    private readonly authService;
+    constructor(authService: AuthService);
+    login(loginDto: LoginDto): Promise<{
+        access_token: string;
+        user: any;
+    }>;
+    register(registerDto: RegisterDto): Promise<{
+        access_token: string;
+        user: Omit<{
+            username: string;
+            password: string;
+            email: string | null;
+            firstName: string | null;
+            lastName: string | null;
+            role: import(".prisma/client").$Enums.UserRole;
+            department: string | null;
+            addedBy: string | null;
+            tenantId: string | null;
+            id: string;
+            status: import(".prisma/client").$Enums.UserStatus;
+            createdAt: Date;
+            updatedAt: Date;
+        }, "password">;
+    }>;
+    getProfile(req: any): Promise<{
+        username: string;
+        email: string | null;
+        firstName: string | null;
+        lastName: string | null;
+        role: import(".prisma/client").$Enums.UserRole;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    logout(): Promise<{
+        message: string;
+    }>;
+}
