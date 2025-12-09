@@ -34,6 +34,7 @@ export class AppointmentsController {
     return this.appointmentsService.getAvailableSlots(doctorId, date);
   }
 
+<<<<<<< HEAD
   @Get('calendar/events')
   getCalendarEvents(
     @Query('startDate') startDate?: string,
@@ -43,6 +44,8 @@ export class AppointmentsController {
     return this.appointmentsService.getCalendarEvents(startDate, endDate, doctorId);
   }
 
+=======
+>>>>>>> update2
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.appointmentsService.findOne(id);

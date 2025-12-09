@@ -8,6 +8,7 @@ datasource db {
 }
 
 model User {
+<<<<<<< HEAD
   id                   String     @id @default(uuid())
   username             String     @unique
   password             String
@@ -34,10 +35,37 @@ model User {
   consultations   Consultation[] @relation("DoctorConsultations")
   documents       Document[]     @relation("DoctorDocuments")
   createdPatients Patient[]      @relation("UserCreatedPatients")
+=======
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String
+  email     String?  @unique
+  firstName String?  @map("first_name")
+  lastName  String?  @map("last_name")
+  role      UserRole @default(PATIENT)
+  department String?
+  status    UserStatus @default(ACTIVE)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // -------- SELF RELATION --------
+  addedBy      String?  @map("added_by")
+  addedByUser  User?    @relation("UserAddedBy", fields: [addedBy], references: [id])
+  createdUsers User[]   @relation("UserAddedBy")
+  // --------------------------------
+
+  tenantId     String?  @map("tenant_id")   // 👈 NEW OPTIONAL FIELD
+
+  appointments    Appointment[] @relation("DoctorAppointments")
+  consultations   Consultation[] @relation("DoctorConsultations")
+  documents       Document[] @relation("DoctorDocuments")
+  createdPatients Patient[] @relation("UserCreatedPatients")
+>>>>>>> update2
 
   @@map("users")
 }
 
+<<<<<<< HEAD
 model Patient {
   id          String        @id @default(uuid())
   patientId   String        @unique @map("patient_id")
@@ -46,10 +74,22 @@ model Patient {
   email       String?       @unique
   phone       String?
   dateOfBirth DateTime?     @map("date_of_birth")
+=======
+
+model Patient {
+  id          String   @id @default(uuid())
+  patientId   String   @unique @map("patient_id")
+  firstName   String   @map("first_name")
+  lastName    String   @map("last_name")
+  email       String?  @unique
+  phone       String?
+  dateOfBirth DateTime? @map("date_of_birth")
+>>>>>>> update2
   gender      Gender?
   address     String?
   condition   String?
   status      PatientStatus @default(ACTIVE)
+<<<<<<< HEAD
   lastVisit   DateTime?     @map("last_visit")
   createdAt   DateTime      @default(now()) @map("created_at")
   updatedAt   DateTime      @updatedAt @map("updated_at")
@@ -60,10 +100,23 @@ model Patient {
   consultations Consultation[]
   documents     Document[]
   invoices      Invoice[]
+=======
+  lastVisit   DateTime? @map("last_visit")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  createdById String   @map("created_by")  // NEW
+  createdBy   User     @relation("UserCreatedPatients", fields: [createdById], references: [id])
+
+  appointments   Appointment[]
+  consultations  Consultation[]
+  documents      Document[]
+  invoices       Invoice[]
+>>>>>>> update2
 
   @@map("patients")
 }
 
+<<<<<<< HEAD
 model Appointment {
   id        String            @id @default(uuid())
   patientId String            @map("patient_id")
@@ -80,11 +133,31 @@ model Appointment {
 
   patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
   doctor  User    @relation("DoctorAppointments", fields: [doctorId], references: [id], onDelete: Cascade)
+=======
+
+model Appointment {
+  id            String   @id @default(uuid())
+  patientId     String   @map("patient_id")
+  doctorId      String   @map("doctor_id")
+  date          DateTime
+  time          String
+  type          AppointmentType @default(IN_PERSON)
+  status        AppointmentStatus @default(PENDING)
+  reason        String?
+  duration      Int      @default(45)
+  notes         String?
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  patient       Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  doctor        User     @relation("DoctorAppointments", fields: [doctorId], references: [id], onDelete: Cascade)
+>>>>>>> update2
 
   @@map("appointments")
 }
 
 model Consultation {
+<<<<<<< HEAD
   id             String             @id @default(uuid())
   patientId      String             @map("patient_id")
   doctorId       String             @map("doctor_id")
@@ -102,11 +175,31 @@ model Consultation {
   patient       Patient        @relation(fields: [patientId], references: [id], onDelete: Cascade)
   doctor        User           @relation("DoctorConsultations", fields: [doctorId], references: [id], onDelete: Cascade)
   prescriptions Prescription[]
+=======
+  id              String   @id @default(uuid())
+  patientId       String   @map("patient_id")
+  doctorId        String   @map("doctor_id")
+  date            DateTime @default(now())
+  chiefComplaint  String?  @map("chief_complaint")
+  vitals          String?
+  subjective      String?
+  objective       String?
+  assessment      String?
+  plan            String?
+  status          ConsultationStatus @default(IN_PROGRESS)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  patient         Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  doctor          User     @relation("DoctorConsultations", fields: [doctorId], references: [id], onDelete: Cascade)
+  prescriptions   Prescription[]
+>>>>>>> update2
 
   @@map("consultations")
 }
 
 model Prescription {
+<<<<<<< HEAD
   id             String             @id @default(uuid())
   consultationId String             @map("consultation_id")
   medication     String
@@ -120,11 +213,27 @@ model Prescription {
   updatedAt      DateTime           @updatedAt @map("updated_at")
 
   consultation Consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
+=======
+  id              String   @id @default(uuid())
+  consultationId  String   @map("consultation_id")
+  medication      String
+  dosage          String?
+  frequency       String?
+  duration        String?
+  quantity        String?
+  instructions    String?
+  status          PrescriptionStatus @default(DRAFT)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  consultation    Consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
+>>>>>>> update2
 
   @@map("prescriptions")
 }
 
 model Document {
+<<<<<<< HEAD
   id         String       @id @default(uuid())
   documentId String       @unique @map("document_id")
   name       String
@@ -140,11 +249,29 @@ model Document {
 
   patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
   doctor  User    @relation("DoctorDocuments", fields: [doctorId], references: [id], onDelete: Cascade)
+=======
+  id          String   @id @default(uuid())
+  documentId  String   @unique @map("document_id")
+  name        String
+  type        DocumentType
+  patientId   String   @map("patient_id")
+  doctorId    String   @map("doctor_id")
+  filePath    String?  @map("file_path")
+  fileSize    String?  @map("file_size")
+  mimeType    String?  @map("mime_type")
+  date        DateTime @default(now())
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  patient     Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  doctor      User     @relation("DoctorDocuments", fields: [doctorId], references: [id], onDelete: Cascade)
+>>>>>>> update2
 
   @@map("documents")
 }
 
 model Invoice {
+<<<<<<< HEAD
   id            String        @id @default(uuid())
   invoiceId     String        @unique @map("invoice_id")
   patientId     String        @map("patient_id")
@@ -158,6 +285,21 @@ model Invoice {
   updatedAt     DateTime      @updatedAt @map("updated_at")
 
   patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+=======
+  id          String   @id @default(uuid())
+  invoiceId   String   @unique @map("invoice_id")
+  patientId   String   @map("patient_id")
+  date        DateTime @default(now())
+  dueDate     DateTime? @map("due_date")
+  amount      Decimal  @db.Decimal(10, 2)
+  status      InvoiceStatus @default(PENDING)
+  paymentMethod String? @map("payment_method")
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  patient     Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+>>>>>>> update2
 
   @@map("invoices")
 }

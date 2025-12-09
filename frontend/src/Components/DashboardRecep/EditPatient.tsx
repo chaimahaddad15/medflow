@@ -8,11 +8,14 @@ import Header from "../Layout/Header";
 export default function EditPatient() {
   const { id } = useParams();
   const nav = useNavigate();
+<<<<<<< HEAD
   
   // Déterminer les routes selon le rôle
   const user = typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('user') || '{}') : {};
   const isReceptionist = user?.role === 'RECEPTIONIST';
   const basePath = isReceptionist ? '/reception/patients' : '/admin/patients';
+=======
+>>>>>>> update2
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -71,7 +74,11 @@ export default function EditPatient() {
     try {
       await axiosInstance.patch(`/patients/${id}`, form);
       toast.success("Patient mis à jour !");
+<<<<<<< HEAD
       nav(basePath);
+=======
+      nav("/recep/patients");
+>>>>>>> update2
     } catch (err: any) {
       console.error(err.response?.data || err.message);
       toast.error("Erreur lors de la mise à jour.");

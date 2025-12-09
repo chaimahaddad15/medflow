@@ -2,6 +2,7 @@ import { Injectable, ConflictException, NotFoundException } from '@nestjs/common
 import { PrismaService } from '../../prisma/prisma.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+<<<<<<< HEAD
 import { EmailService } from '../email/email.service';
 import * as bcrypt from 'bcryptjs';
 import * as crypto from 'crypto';
@@ -12,12 +13,19 @@ export class UsersService {
     private readonly prisma: PrismaService,
     private readonly emailService?: EmailService,
   ) {}
+=======
+
+@Injectable()
+export class UsersService {
+  constructor(private readonly prisma: PrismaService) {}
+>>>>>>> update2
 
   private excludePassword<T extends { password?: string }>(user: T): Omit<T, 'password'> {
     const { password, ...userWithoutPassword } = user;
     return userWithoutPassword;
   }
 
+<<<<<<< HEAD
   private generateTemporaryPassword(): string {
     // Générer un mot de passe temporaire sécurisé
     const length = 12;
@@ -31,6 +39,9 @@ export class UsersService {
   }
 
   async create(createUserDto: CreateUserDto, sendEmail: boolean = true) {
+=======
+  async create(createUserDto: CreateUserDto) {
+>>>>>>> update2
   const existingUser = await this.prisma.user.findUnique({
     where: { username: createUserDto.username },
   });
@@ -48,6 +59,7 @@ export class UsersService {
     }
   }
 
+<<<<<<< HEAD
   // Générer automatiquement tenantId si non fourni
   const tenantId = createUserDto.tenantId || crypto.randomUUID();
 
@@ -68,6 +80,12 @@ export class UsersService {
     data: {
       username: createUserDto.username,
       password: hashedPassword,
+=======
+  const user = await this.prisma.user.create({
+    data: {
+      username: createUserDto.username,
+      password: createUserDto.password,
+>>>>>>> update2
       email: createUserDto.email,
       firstName: createUserDto.firstName,
       lastName: createUserDto.lastName,
@@ -75,6 +93,7 @@ export class UsersService {
       department: createUserDto.department ?? null,
 
       addedBy: createUserDto.addedBy ?? null,
+<<<<<<< HEAD
       tenantId: tenantId,
     },
   });
@@ -98,6 +117,12 @@ export class UsersService {
     }
   }
 
+=======
+      tenantId: createUserDto.tenantId ?? null,
+    },
+  });
+
+>>>>>>> update2
   return this.excludePassword(user);
 }
 
@@ -113,6 +138,10 @@ export class UsersService {
         role: true,
         createdAt: true,
         updatedAt: true,
+<<<<<<< HEAD
+=======
+        addedBy: true,
+>>>>>>> update2
       },
     });
   }
@@ -129,6 +158,10 @@ export class UsersService {
         role: true,
         createdAt: true,
         updatedAt: true,
+<<<<<<< HEAD
+=======
+        addedBy: true,
+>>>>>>> update2
       },
     });
 
@@ -160,6 +193,10 @@ export class UsersService {
         role: true,
         createdAt: true,
         updatedAt: true,
+<<<<<<< HEAD
+=======
+        addedBy: true,
+>>>>>>> update2
       },
     });
   }
@@ -178,9 +215,32 @@ export class UsersService {
         role: true,
         createdAt: true,
         updatedAt: true,
+<<<<<<< HEAD
+=======
+        addedBy: true,
+>>>>>>> update2
       },
     });
 
     return user;
   }
+<<<<<<< HEAD
+=======
+  async findByAddedBy(addedBy: string) {
+    return this.prisma.user.findMany({
+      where: { addedBy },
+      select: {
+        id: true,
+        username: true,
+        email: true,
+        firstName: true,
+        lastName: true,
+        role: true,
+        createdAt: true,
+        updatedAt: true,
+        addedBy: true,
+      },
+    });
+  }
+>>>>>>> update2
 }

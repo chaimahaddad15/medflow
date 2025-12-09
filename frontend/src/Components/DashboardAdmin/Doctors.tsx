@@ -2,11 +2,19 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FiSearch, FiPlus, FiEdit2, FiTrash2 } from "react-icons/fi";
 import { toast } from "react-hot-toast";
+<<<<<<< HEAD
 import axios from "axios";
+=======
+>>>>>>> update2
 import clsx from "clsx";
 import Swal from "sweetalert2";
 import Sidebar from "../Layout/Sidebar";
 import Header from "../Layout/Header";
+<<<<<<< HEAD
+=======
+import { useUsersByAddedBy } from "../../hooks/useUsersByAddedBy";
+import axios from "axios";
+>>>>>>> update2
 
 interface Doctor {
   id: number;
@@ -16,20 +24,33 @@ interface Doctor {
   lastName?: string;
   role: string;
   createdAt: string;
+<<<<<<< HEAD
   createdById: number;
+=======
+  addedBy: string;
+>>>>>>> update2
 }
 
 export default function Doctors() {
   const nav = useNavigate();
+<<<<<<< HEAD
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("");
 
   // 🔹 TOKEN
+=======
+  const [filter, setFilter] = useState("");
+
+  // 🔹 CURRENT USER
+  const currentUser = JSON.parse(localStorage.getItem("user") || "{}");
+  const currentUserId = currentUser?.id?.toString() || ""; // ensure string
+>>>>>>> update2
   const token = localStorage.getItem("token");
 
   const axiosInstance = axios.create({
     baseURL: "http://127.0.0.1:5000/api",
+<<<<<<< HEAD
     headers: {
       Authorization: token ? `Bearer ${token}` : "",
     },
@@ -95,6 +116,28 @@ export default function Doctors() {
       (d.username + " " + d.email).toLowerCase().includes(q)
     );
   }, [doctors, filter]);
+=======
+    headers: { Authorization: token ? `Bearer ${token}` : "" },
+  });
+
+  // 🔹 FETCH USERS ADDED BY CURRENT USER
+  const { data: users = [], loading, error, refetch } = useUsersByAddedBy(currentUserId);
+
+  // Refetch when current user ID changes
+  useEffect(() => {
+    if (currentUserId) refetch();
+  }, [currentUserId]);
+
+  // 🔹 FILTER ONLY DOCTORS + SEARCH
+  const filtered = useMemo(() => {
+    const q = filter.trim().toLowerCase();
+    return users
+      .filter((u: Doctor) => u.role === "DOCTOR") // <-- only doctors
+      .filter((u: Doctor) =>
+        q ? (u.username + " " + u.email).toLowerCase().includes(q) : true
+      );
+  }, [filter, users]);
+>>>>>>> update2
 
   // 🔹 DELETE DOCTOR
   const remove = async (id: number) => {
@@ -109,6 +152,7 @@ export default function Doctors() {
       cancelButtonText: "Annuler",
     });
 
+<<<<<<< HEAD
     if (result.isConfirmed) {
       try {
         await axiosInstance.delete(`/users/${id}`);
@@ -118,6 +162,17 @@ export default function Doctors() {
         console.error(err.response?.data || err.message);
         toast.error("Erreur lors de la suppression");
       }
+=======
+    if (!result.isConfirmed) return;
+
+    try {
+      await axiosInstance.delete(`/users/${id}`);
+      toast.success("Docteur supprimé");
+      refetch();
+    } catch (err: any) {
+      console.error(err);
+      toast.error("Erreur lors de la suppression");
+>>>>>>> update2
     }
   };
 
@@ -126,11 +181,19 @@ export default function Doctors() {
       <Sidebar />
       <div className="flex-1 flex flex-col lg:pl-64">
         <Header />
+<<<<<<< HEAD
         <main className="flex-1 overflow-y-auto p-6">
           <div className="max-w-7xl mx-auto">
 
             {/* HEADER */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-4">
+=======
+
+        <main className="flex-1 overflow-y-auto p-6">
+          <div className="max-w-7xl mx-auto">
+            {/* HEADER */}
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8">
+>>>>>>> update2
               <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
                 Docteurs
               </h1>
@@ -145,7 +208,11 @@ export default function Doctors() {
                     className={clsx(
                       "pl-10 pr-4 py-2 rounded-xl border bg-white dark:bg-gray-800",
                       "border-gray-300 dark:border-gray-700 text-gray-800 dark:text-white",
+<<<<<<< HEAD
                       "focus:ring-2 focus:ring-green-500 focus:outline-none"
+=======
+                      "focus:ring-2 focus:ring-green-500"
+>>>>>>> update2
                     )}
                   />
                 </div>
@@ -162,6 +229,13 @@ export default function Doctors() {
             {/* TABLE */}
             {loading ? (
               <div className="text-center py-10 text-gray-500">Chargement…</div>
+<<<<<<< HEAD
+=======
+            ) : error ? (
+              <div className="text-center py-10 text-red-500">
+                Erreur lors du chargement
+              </div>
+>>>>>>> update2
             ) : filtered.length === 0 ? (
               <div className="text-center py-10 text-gray-500">
                 Aucun docteur trouvé
@@ -180,7 +254,11 @@ export default function Doctors() {
                   </thead>
 
                   <tbody>
+<<<<<<< HEAD
                     {filtered.map((u) => (
+=======
+                    {filtered.map((u: Doctor) => (
+>>>>>>> update2
                       <tr
                         key={u.id}
                         className="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900/30"
@@ -206,7 +284,10 @@ export default function Doctors() {
                             <button
                               onClick={() => nav(`/admin/doctors/${u.id}/edit`)}
                               className="text-gray-500 hover:text-green-600"
+<<<<<<< HEAD
                               title="Modifier"
+=======
+>>>>>>> update2
                             >
                               <FiEdit2 />
                             </button>
@@ -214,7 +295,10 @@ export default function Doctors() {
                             <button
                               onClick={() => remove(u.id)}
                               className="text-gray-500 hover:text-red-600"
+<<<<<<< HEAD
                               title="Supprimer"
+=======
+>>>>>>> update2
                             >
                               <FiTrash2 />
                             </button>

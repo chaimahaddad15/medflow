@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { CreatePatientDto } from './dto/create-patient.dto';
 import { UpdatePatientDto } from './dto/update-patient.dto';
+<<<<<<< HEAD
 import { UsersService } from '../users/users.service';
 import { UserRole } from '../users/dto/create-user.dto';
 
@@ -11,23 +12,36 @@ export class PatientsService {
     private prisma: PrismaService,
     private usersService: UsersService,
   ) {}
+=======
+
+@Injectable()
+export class PatientsService {
+  constructor(private prisma: PrismaService) {}
+>>>>>>> update2
 
   private generatePatientId(): string {
     const num = Math.floor(Math.random() * 999) + 1;
     return `P-${num.toString().padStart(3, '0')}`;
   }
 
+<<<<<<< HEAD
 async create(createPatientDto: CreatePatientDto, createdById?: string) {
   const patientId = this.generatePatientId();
   
   // Créer le patient
   const patient = await this.prisma.patient.create({
+=======
+async create(createPatientDto: CreatePatientDto) {
+  const patientId = this.generatePatientId();
+  return this.prisma.patient.create({
+>>>>>>> update2
     data: {
       patientId,
       ...createPatientDto,
       dateOfBirth: createPatientDto.dateOfBirth
         ? new Date(createPatientDto.dateOfBirth)
         : null,
+<<<<<<< HEAD
       createdById: createdById || createPatientDto.createdById || '',
     },
   });
@@ -58,6 +72,10 @@ async create(createPatientDto: CreatePatientDto, createdById?: string) {
   }
 
   return patient;
+=======
+    },
+  });
+>>>>>>> update2
 }
 
 
@@ -123,4 +141,14 @@ async create(createPatientDto: CreatePatientDto, createdById?: string) {
     const inactive = await this.prisma.patient.count({ where: { status: 'INACTIVE' } });
     return { total, active, inactive };
   }
+<<<<<<< HEAD
+=======
+
+async findByAddedBy(userId: string) {
+  return this.prisma.patient.findMany({
+    where: { createdById: userId },
+    orderBy: { createdAt: 'desc' },
+  });
+}
+>>>>>>> update2
 }

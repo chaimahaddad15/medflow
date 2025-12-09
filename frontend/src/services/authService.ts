@@ -26,6 +26,7 @@ export const loginService = async (payload: LoginPayload) => {
 
   return json;
 };
+<<<<<<< HEAD
 
 export const requestPasswordReset = async (email: string) => {
   const res = await fetch(`${API_BASE}/auth/forgot-password`, {
@@ -58,3 +59,5 @@ export const resetPassword = async (token: string, password: string) => {
 
   return json;
 };
+=======
+>>>>>>> update2

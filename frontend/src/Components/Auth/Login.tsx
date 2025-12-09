@@ -140,6 +140,7 @@ const Login = () => {
               )}
             </button>
 
+<<<<<<< HEAD
             <div style={{ textAlign: 'center' }}>
               <button
                 type="button"
@@ -153,6 +154,10 @@ const Login = () => {
 
             <div className="form-footer">
               <span>Don't have an account?</span>
+=======
+            <div className="form-footer">
+              <span>Don’t have an account?</span>
+>>>>>>> update2
               <button
                 type="button"
                 onClick={() => nav('/signup')}

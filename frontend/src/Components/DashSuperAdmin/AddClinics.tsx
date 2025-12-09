@@ -198,7 +198,16 @@ export default function AddClinics() {
               className="w-full rounded-xl px-4 py-3"
             />
 
+<<<<<<< HEAD
             
+=======
+            <label className="text-sm font-medium dark:text-gray-300">Tenant ID</label>
+            <input
+              value={form.tenantId}
+              onChange={(e) => setForm({ ...form, tenantId: e.target.value })}
+              className="w-full rounded-xl px-4 py-3"
+            />
+>>>>>>> update2
 
             <div className="flex justify-between mt-6">
               <button onClick={back} className="px-6 py-2 border rounded-xl">

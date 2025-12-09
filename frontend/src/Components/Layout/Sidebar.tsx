@@ -29,24 +29,39 @@ let filteredNavItems = [];
 switch (role) {
   case 'SUPERADMIN':
     filteredNavItems = [
+<<<<<<< HEAD
       { label: 'Dashboard', icon: FiHome, path: '/admin' },
+=======
+      { label: 'Dashboard', icon: FiHome, path: '/dashSuperAdmin' },
+>>>>>>> update2
       { label: '+Clinics', icon: MdLocalHospital, path: '/admin/clinics' },
     ];
     break;
 
   case 'ADMIN':
     filteredNavItems = [
+<<<<<<< HEAD
       { label: 'Dashboard', icon: FiHome, path: '/admin' },
       { label: 'Doctors', icon: FiUserPlus, path: '/admin/doctors' },
       { label: 'Receptionists', icon: FiUsers, path: '/admin/receptionists' },
       { label: 'Patients', icon: FiClipboard, path: '/admin/patients' },
       { label: 'Settings', icon: FiSettings, path: '/admin/settings' },
+=======
+      { label: 'Dashboard', icon: FiHome, path: '/dashboardAdmin' },
+      { label: 'Doctors', icon: FiUserPlus, path: '/admin/doctors' },
+      { label: 'Receptionists', icon: FiUsers, path: '/admin/receptionists' },
+      { label: 'Patients', icon: FiClipboard, path: '/admin/allpatients' },
+>>>>>>> update2
     ];
     break;
 
   case 'DOCTOR':
     filteredNavItems = [
+<<<<<<< HEAD
       { label: 'Dashboard', icon: FiHome, path: '/doctor' },
+=======
+      { label: 'Dashboard', icon: FiHome, path: '/dashboardDoctor' },
+>>>>>>> update2
       { label: 'My Patients', icon: FiUsers, path: '/doctor/patients' },
     ];
     break;
@@ -54,8 +69,13 @@ switch (role) {
   case 'RECEPTIONIST':
     filteredNavItems = [
       { label: 'Dashboard', icon: FiHome, path: '/dashboardRecep' },
+<<<<<<< HEAD
       { label: 'Patients', icon: FiClipboard, path: '/reception/patients' },
       { label: 'Calendrier', icon: FiClipboard, path: '/reception/appointments' },
+=======
+      { label: 'Patients', icon: FiClipboard, path: '/recep/patients' },
+      { label: 'Appointments', icon: FiClipboard, path: '/recep/appointments' },
+>>>>>>> update2
     ];
     break;
 
@@ -93,7 +113,11 @@ switch (role) {
 
       {/* Footer */}
       <div className="mt-auto mb-12 text-center text-sm text-gray-400">
+<<<<<<< HEAD
         © 2025 MedCenter
+=======
+        © 2025 MedFlow
+>>>>>>> update2
       </div>
     </div>
   );

@@ -113,6 +113,7 @@ export class AppointmentsService {
     const bookedTimes = bookedAppointments.map(a => a.time);
     return allSlots.filter(slot => !bookedTimes.includes(slot));
   }
+<<<<<<< HEAD
 
   async getCalendarEvents(startDate?: string, endDate?: string, doctorId?: string) {
     const where: any = {};
@@ -186,4 +187,6 @@ export class AppointmentsService {
                    appointment.status === 'COMPLETED' ? '#6366f1' : '#f59e0b',
     }));
   }
+=======
+>>>>>>> update2
 }

@@ -17,6 +17,7 @@ class EnvironmentVariables {
   @IsString()
   @IsOptional()
   JWT_EXPIRES_IN?: string;
+<<<<<<< HEAD
 
   @IsString()
   @IsOptional()
@@ -33,6 +34,8 @@ class EnvironmentVariables {
   @IsString()
   @IsOptional()
   FRONTEND_URL?: string;
+=======
+>>>>>>> update2
 }
 
 export function validate(config: Record<string, unknown>) {

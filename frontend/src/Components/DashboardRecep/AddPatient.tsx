@@ -5,8 +5,12 @@ import { useNavigate } from "react-router-dom";
 import { Transition } from "@headlessui/react";
 import { toast } from "react-hot-toast";
 import Header from "../Layout/Header";
+<<<<<<< HEAD
 import Sidebar from "../Layout/Sidebar";
 import PatientService from "../../services/patient.service";
+=======
+import PatientService from "../../services/patientService";
+>>>>>>> update2
 import { jwtDecode } from "jwt-decode";
 
 type Step = 1 | 2 | 3;
@@ -90,6 +94,7 @@ export default function AddPatient() {
       await PatientService.create(payload);
 
       toast.success("Patient créé avec succès !");
+<<<<<<< HEAD
       // Rediriger selon le rôle de l'utilisateur
       const user = JSON.parse(localStorage.getItem("user") || "{}");
       if (user.role === "RECEPTIONIST") {
@@ -97,6 +102,9 @@ export default function AddPatient() {
       } else {
         nav("/admin/patients");
       }
+=======
+      nav("/recep/patients");
+>>>>>>> update2
     } catch (err: any) {
       console.error(err);
       toast.error(err.response?.data?.message || "Erreur inconnue");
@@ -119,6 +127,7 @@ export default function AddPatient() {
   );
 
   return (
+<<<<<<< HEAD
     <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
       <Sidebar />
       <div className="flex-1 flex flex-col lg:pl-64">
@@ -143,6 +152,16 @@ export default function AddPatient() {
             </div>
 
             <StepIndicator />
+=======
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      <Header
+        title="Nouveau patient"
+        onBack={() => (step === 1 ? nav("/recep/patients") : back())}
+      />
+
+      <div className="max-w-2xl mx-auto p-6 pt-6">
+        <StepIndicator />
+>>>>>>> update2
 
         {/* STEP 1 */}
         <Transition show={step === 1} as={Fragment}>
@@ -281,8 +300,11 @@ export default function AddPatient() {
             </div>
           </div>
         </Transition>
+<<<<<<< HEAD
           </div>
         </main>
+=======
+>>>>>>> update2
       </div>
     </div>
   );

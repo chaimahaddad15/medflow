@@ -27,7 +27,10 @@
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.3",
     "dotenv": "^16.4.5",
+<<<<<<< HEAD
     "nodemailer": "^7.0.11",
+=======
+>>>>>>> update2
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "passport-local": "^1.0.0",
@@ -39,7 +42,10 @@
     "@nestjs/schematics": "^11.0.9",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20.19.0",
+<<<<<<< HEAD
     "@types/nodemailer": "^7.0.4",
+=======
+>>>>>>> update2
     "@types/passport-jwt": "^4.0.1",
     "@types/passport-local": "^1.0.38",
     "prisma": "^5.22.0",
