@@ -113,7 +113,6 @@ export class AppointmentsService {
     const bookedTimes = bookedAppointments.map(a => a.time);
     return allSlots.filter(slot => !bookedTimes.includes(slot));
   }
-<<<<<<< HEAD
 
   async getCalendarEvents(startDate?: string, endDate?: string, doctorId?: string) {
     const where: any = {};
@@ -161,32 +160,51 @@ export class AppointmentsService {
     });
 
     // Formater pour un calendrier (format compatible avec FullCalendar, etc.)
-    return appointments.map(appointment => ({
-      id: appointment.id,
-      title: `${appointment.patient.firstName} ${appointment.patient.lastName}`,
-      start: new Date(`${appointment.date.toISOString().split('T')[0]}T${appointment.time}`),
-      end: new Date(new Date(`${appointment.date.toISOString().split('T')[0]}T${appointment.time}`).getTime() + (appointment.duration * 60000)),
-      allDay: false,
-      extendedProps: {
-        patientId: appointment.patientId,
-        doctorId: appointment.doctorId,
-        patientName: `${appointment.patient.firstName} ${appointment.patient.lastName}`,
-        doctorName: `${appointment.doctor.firstName} ${appointment.doctor.lastName}`,
-        type: appointment.type,
-        status: appointment.status,
-        reason: appointment.reason,
-        notes: appointment.notes,
-        patientEmail: appointment.patient.email,
-        patientPhone: appointment.patient.phone,
-      },
-      backgroundColor: appointment.status === 'CONFIRMED' ? '#10b981' : 
-                       appointment.status === 'CANCELLED' ? '#ef4444' : 
-                       appointment.status === 'COMPLETED' ? '#6366f1' : '#f59e0b',
-      borderColor: appointment.status === 'CONFIRMED' ? '#10b981' : 
-                   appointment.status === 'CANCELLED' ? '#ef4444' : 
-                   appointment.status === 'COMPLETED' ? '#6366f1' : '#f59e0b',
-    }));
+    return appointments.map(appointment => {
+      // Build start/end from stored date + time (time stored as e.g. "09:00 AM")
+      const dateObj = appointment.date;
+      let start: Date;
+      if (appointment.time) {
+        const timeStr = appointment.time.trim(); // e.g. "09:00 AM"
+        const parts = timeStr.split(' ');
+        const hm = parts[0] || '00:00';
+        const ampm = (parts[1] || '').toLowerCase();
+        const [hStr, mStr] = hm.split(':');
+        let hour = parseInt(hStr || '0', 10);
+        const minute = parseInt(mStr || '0', 10);
+        if (ampm === 'pm' && hour < 12) hour += 12;
+        if (ampm === 'am' && hour === 12) hour = 0;
+        start = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), hour, minute);
+      } else {
+        start = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 0, 0);
+      }
+      const end = new Date(start.getTime() + (appointment.duration * 60000));
+
+      const status = appointment.status;
+      const backgroundColor = status === 'CONFIRMED' ? '#10b981' : status === 'CANCELLED' ? '#ef4444' : status === 'COMPLETED' ? '#6366f1' : '#f59e0b';
+      const borderColor = backgroundColor;
+
+      return {
+        id: appointment.id,
+        title: `${appointment.patient.firstName} ${appointment.patient.lastName}`,
+        start,
+        end,
+        allDay: false,
+        extendedProps: {
+          patientId: appointment.patientId,
+          doctorId: appointment.doctorId,
+          patientName: `${appointment.patient.firstName} ${appointment.patient.lastName}`,
+          doctorName: `${appointment.doctor.firstName} ${appointment.doctor.lastName}`,
+          type: appointment.type,
+          status: appointment.status,
+          reason: appointment.reason,
+          notes: appointment.notes,
+          patientEmail: appointment.patient.email,
+          patientPhone: appointment.patient.phone,
+        },
+        backgroundColor,
+        borderColor,
+      };
+    });
   }
-=======
->>>>>>> update2
 }

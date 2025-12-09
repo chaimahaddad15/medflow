@@ -3,7 +3,7 @@ import { AppointmentsService } from './appointments.service';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { UpdateAppointmentDto } from './dto/update-appointment.dto';
 
-@Controller('api/appointments')
+@Controller('appointments')
 export class AppointmentsController {
   constructor(private readonly appointmentsService: AppointmentsService) {}
 
@@ -34,7 +34,6 @@ export class AppointmentsController {
     return this.appointmentsService.getAvailableSlots(doctorId, date);
   }
 
-<<<<<<< HEAD
   @Get('calendar/events')
   getCalendarEvents(
     @Query('startDate') startDate?: string,
@@ -44,8 +43,6 @@ export class AppointmentsController {
     return this.appointmentsService.getCalendarEvents(startDate, endDate, doctorId);
   }
 
-=======
->>>>>>> update2
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.appointmentsService.findOne(id);

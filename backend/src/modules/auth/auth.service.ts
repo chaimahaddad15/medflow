@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { Injectable, UnauthorizedException, BadRequestException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
@@ -11,26 +10,15 @@ import { RegisterDto } from './dto/register.dto';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
 import { PrismaService } from '../../prisma/prisma.service';
-=======
-import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import * as bcrypt from 'bcryptjs';
-import { UsersService } from '../users/users.service';
-import { LoginDto } from './dto/login.dto';
-import { RegisterDto } from './dto/register.dto';
->>>>>>> update2
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly usersService: UsersService,
     private readonly jwtService: JwtService,
-<<<<<<< HEAD
     private readonly prisma: PrismaService,
     private readonly emailService: EmailService,
     private readonly configService: ConfigService,
-=======
->>>>>>> update2
   ) {}
 
   async validateUser(username: string, password: string): Promise<any> {
@@ -47,11 +35,7 @@ export class AuthService {
     if (!user) {
       throw new UnauthorizedException('Invalid credentials');
     }
-<<<<<<< HEAD
     const payload = { username: user.username, sub: user.id, role: user.role };
-=======
-    const payload = { username: user.username, sub: user.id, role: user.role, addedBy: user.addedBy };
->>>>>>> update2
     return {
       access_token: this.jwtService.sign(payload),
       user,
@@ -59,7 +43,6 @@ export class AuthService {
   }
 
   async register(registerDto: RegisterDto) {
-<<<<<<< HEAD
   // Générer un mot de passe temporaire si aucun n'est fourni
   const tempPassword = registerDto.password
     ? registerDto.password
@@ -98,20 +81,6 @@ export class AuthService {
   };
 }
 
-=======
-    const hashedPassword = await bcrypt.hash(registerDto.password, 10);
-    const user = await this.usersService.create({
-      ...registerDto,
-      password: hashedPassword,
-    });
-    const payload = { username: user.username, sub: user.id, role: user.role, addedBy: user.addedBy, };
-    return {
-      access_token: this.jwtService.sign(payload),
-      user,
-    };
-  }
-
->>>>>>> update2
   async getProfile(userId: string) {
     const user = await this.usersService.findById(userId);
     if (!user) {
@@ -119,7 +88,6 @@ export class AuthService {
     }
     return user;
   }
-<<<<<<< HEAD
 
   async forgotPassword(forgotPasswordDto: ForgotPasswordDto) {
     const user = await this.prisma.user.findUnique({
@@ -196,6 +164,4 @@ export class AuthService {
       message: 'Password has been reset successfully',
     };
   }
-=======
->>>>>>> update2
 }

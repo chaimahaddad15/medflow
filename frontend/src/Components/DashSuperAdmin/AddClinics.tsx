@@ -6,7 +6,7 @@ import { Transition } from "@headlessui/react";
 import { FiUpload, FiCheck } from "react-icons/fi";
 import { toast } from "react-hot-toast";
 import { jwtDecode } from 'jwt-decode';
-import RegisterService from "../../services/RegisterService";
+import RegisterService from "../../services/registerService";
 import Header from "../Layout/Header";
 
 type Step = 1 | 2 | 3 | 4;
@@ -198,16 +198,7 @@ export default function AddClinics() {
               className="w-full rounded-xl px-4 py-3"
             />
 
-<<<<<<< HEAD
             
-=======
-            <label className="text-sm font-medium dark:text-gray-300">Tenant ID</label>
-            <input
-              value={form.tenantId}
-              onChange={(e) => setForm({ ...form, tenantId: e.target.value })}
-              className="w-full rounded-xl px-4 py-3"
-            />
->>>>>>> update2
 
             <div className="flex justify-between mt-6">
               <button onClick={back} className="px-6 py-2 border rounded-xl">

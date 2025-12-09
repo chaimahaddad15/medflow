@@ -29,6 +29,11 @@ export class UsersController {
     return this.usersService.findAll();
   }
 
+  @Get('added-by/:addedBy')
+  findByAddedBy(@Param('addedBy') addedBy: string) {
+    return this.usersService.findByAddedBy(addedBy);
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.usersService.findById(id);
@@ -43,12 +48,4 @@ export class UsersController {
   remove(@Param('id') id: string) {
     return this.usersService.remove(id);
   }
-<<<<<<< HEAD
-=======
-  @Get('added-by/:id')
-  async findByAddedBy(@Param('id') addedBy: string) {
-    return this.usersService.findByAddedBy(addedBy);
-}
-
->>>>>>> update2
 }

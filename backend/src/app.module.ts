@@ -8,10 +8,7 @@ import { AppointmentsModule } from './modules/appointments/appointments.module';
 import { ConsultationsModule } from './modules/consultations/consultations.module';
 import { DocumentsModule } from './modules/documents/documents.module';
 import { InvoicesModule } from './modules/invoices/invoices.module';
-<<<<<<< HEAD
 import { StatsModule } from './modules/stats/stats.module';
-=======
->>>>>>> update2
 import configuration from './config/configuration';
 import { validate } from './config/validation';
 
@@ -30,10 +27,7 @@ import { validate } from './config/validation';
     ConsultationsModule,
     DocumentsModule,
     InvoicesModule,
-<<<<<<< HEAD
     StatsModule,
-=======
->>>>>>> update2
   ],
   controllers: [],
   providers: [],

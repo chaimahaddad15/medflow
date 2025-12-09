@@ -21,15 +21,9 @@ export class CreateUserDto {
   username: string;
 
   @IsString()
-<<<<<<< HEAD
   @IsOptional()
   @MinLength(6)
   password?: string;
-=======
-  @IsNotEmpty()
-  @MinLength(6)
-  password: string;
->>>>>>> update2
 
   @IsEmail()
   @IsOptional()
