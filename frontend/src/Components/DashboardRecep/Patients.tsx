@@ -114,7 +114,7 @@ export default function Patients() {
                   />
                 </div>
                 <button
-                  onClick={() => nav("/admin/patients/new")}
+                  onClick={() => nav("/recep/patients/new")}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-green-600 text-white hover:bg-green-700"
                 >
                   <FiPlus /> Ajouter
@@ -166,7 +166,7 @@ export default function Patients() {
                           <div className="flex items-center justify-center gap-3">
                             <button
                               onClick={() =>
-                                nav(`/admin/patients/${p.id}/edit`)
+                                nav(`/recep/patients/${p.id}/edit`)
                               }
                               className="text-gray-500 hover:text-green-600"
                               title="Modifier"

@@ -66,7 +66,7 @@ export default function EditPatient() {
     try {
       await axiosInstance.patch(`/patients/${id}`, form);
       toast.success("Patient mis à jour !");
-      nav("/admin/patients");
+      nav("/recep/patients");
     } catch (err: any) {
       console.error(err.response?.data || err.message);
       toast.error("Erreur lors de la mise à jour.");

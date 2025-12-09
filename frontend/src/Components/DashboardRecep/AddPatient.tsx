@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { Transition } from "@headlessui/react";
 import { toast } from "react-hot-toast";
 import Header from "../Layout/Header";
-import PatientService from "../../services/patient.service";
+import PatientService from "../../services/patientService";
 import { jwtDecode } from "jwt-decode";
 
 type Step = 1 | 2 | 3;
@@ -89,7 +89,7 @@ export default function AddPatient() {
       await PatientService.create(payload);
 
       toast.success("Patient créé avec succès !");
-      nav("/admin/patients");
+      nav("/recep/patients");
     } catch (err: any) {
       console.error(err);
       toast.error(err.response?.data?.message || "Erreur inconnue");
@@ -115,7 +115,7 @@ export default function AddPatient() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <Header
         title="Nouveau patient"
-        onBack={() => (step === 1 ? nav("/admin/patients") : back())}
+        onBack={() => (step === 1 ? nav("/recep/patients") : back())}
       />
 
       <div className="max-w-2xl mx-auto p-6 pt-6">

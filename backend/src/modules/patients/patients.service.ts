@@ -88,4 +88,11 @@ async create(createPatientDto: CreatePatientDto) {
     const inactive = await this.prisma.patient.count({ where: { status: 'INACTIVE' } });
     return { total, active, inactive };
   }
+
+async findByAddedBy(userId: string) {
+  return this.prisma.patient.findMany({
+    where: { createdById: userId },
+    orderBy: { createdAt: 'desc' },
+  });
+}
 }

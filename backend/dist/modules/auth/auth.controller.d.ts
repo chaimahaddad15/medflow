@@ -11,6 +11,7 @@ export declare class AuthController {
     register(registerDto: RegisterDto): Promise<{
         access_token: string;
         user: Omit<{
+            id: string;
             username: string;
             password: string;
             email: string | null;
@@ -18,23 +19,23 @@ export declare class AuthController {
             lastName: string | null;
             role: import(".prisma/client").$Enums.UserRole;
             department: string | null;
-            addedBy: string | null;
-            tenantId: string | null;
-            id: string;
             status: import(".prisma/client").$Enums.UserStatus;
             createdAt: Date;
             updatedAt: Date;
+            tenantId: string | null;
+            addedBy: string | null;
         }, "password">;
     }>;
     getProfile(req: any): Promise<{
+        id: string;
         username: string;
         email: string | null;
         firstName: string | null;
         lastName: string | null;
         role: import(".prisma/client").$Enums.UserRole;
-        id: string;
         createdAt: Date;
         updatedAt: Date;
+        addedBy: string | null;
     }>;
     logout(): Promise<{
         message: string;

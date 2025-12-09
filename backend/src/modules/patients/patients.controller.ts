@@ -36,4 +36,9 @@ export class PatientsController {
   remove(@Param('id') id: string) {
     return this.patientsService.remove(id);
   }
+
+@Get('added-by/:userId')
+findByAddedBy(@Param('userId') userId: string) {
+  return this.patientsService.findByAddedBy(userId);
+}
 }

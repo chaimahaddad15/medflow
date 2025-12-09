@@ -7,75 +7,51 @@ import clsx from "clsx";
 import Swal from "sweetalert2";
 import Sidebar from "../Layout/Sidebar";
 import Header from "../Layout/Header";
+import { useUsersByAddedBy } from "../../hooks/useUsersByAddedBy";
 
-interface Admin {
+interface Receptionist {
   id: number;
   username: string;
   email: string;
-  firstName?: string;
-  lastName?: string;
   role: string;
   createdAt: string;
+  addedBy: string;
 }
 
 export default function Receptionists() {
   const nav = useNavigate();
-  const [admins, setAdmins] = useState<Admin[]>([]);
-  const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("");
 
+  const currentUser = JSON.parse(localStorage.getItem("user") || "{}");
+  const currentUserId = currentUser?.id?.toString() || "";
   const token = localStorage.getItem("token");
 
   const axiosInstance = axios.create({
     baseURL: "http://127.0.0.1:5000/api",
-    headers: {
-      Authorization: token ? `Bearer ${token}` : "",
-    },
+    headers: { Authorization: token ? `Bearer ${token}` : "" },
   });
 
-  // Fetch all receptionists
-  const fetchAdmins = async () => {
-    try {
-      const { data } = await axiosInstance.get("/users");
-
-      const mapped = data
-        .filter((user: any) => user.role === "RECEPTIONIST") // only receptionists
-        .map((user: any) => ({
-          id: user.id,
-          username: user.username,
-          email: user.email,
-          firstName: user.firstName,
-          lastName: user.lastName,
-          role: user.role,
-          createdAt: user.createdAt,
-        }));
-
-      setAdmins(mapped);
-    } catch (err) {
-      console.error(err);
-      toast.error("Impossible de charger les utilisateurs");
-    } finally {
-      setLoading(false);
-    }
-  };
+  // 🔹 FETCH USERS ADDED BY CURRENT USER
+  const { data: users = [], loading, error, refetch } = useUsersByAddedBy(currentUserId);
 
   useEffect(() => {
-    fetchAdmins();
-  }, []);
+    if (currentUserId) refetch();
+  }, [currentUserId]);
 
-  // Filter by name or email
+  // 🔹 FILTER ONLY RECEPTIONISTS + SEARCH
   const filtered = useMemo(() => {
     const q = filter.trim().toLowerCase();
-    if (!q) return admins;
-    return admins.filter((a) =>
-      (a.username + " " + a.email).toLowerCase().includes(q)
-    );
-  }, [admins, filter]);
+    return users
+      .filter((u: Receptionist) => u.role === "RECEPTIONIST") // <-- only receptionists
+      .filter((u: Receptionist) =>
+        q ? (u.username + " " + u.email).toLowerCase().includes(q) : true
+      );
+  }, [filter, users]);
 
-  // Delete user
+  // 🔹 DELETE RECEPTIONIST
   const remove = async (id: number) => {
     const result = await Swal.fire({
-      title: "Supprimer cet utilisateur ?",
+      title: "Supprimer ce réceptionniste ?",
       text: "Cette action est irréversible.",
       icon: "warning",
       showCancelButton: true,
@@ -85,15 +61,15 @@ export default function Receptionists() {
       cancelButtonText: "Annuler",
     });
 
-    if (result.isConfirmed) {
-      try {
-        await axiosInstance.delete(`/users/${id}`);
-        toast.success("Utilisateur supprimé");
-        setAdmins((prev) => prev.filter((u) => u.id !== id));
-      } catch (err: any) {
-        console.error(err.response?.data || err.message);
-        toast.error("Erreur lors de la suppression");
-      }
+    if (!result.isConfirmed) return;
+
+    try {
+      await axiosInstance.delete(`/users/${id}`);
+      toast.success("Réceptionniste supprimé");
+      refetch();
+    } catch (err: any) {
+      console.error(err);
+      toast.error("Erreur lors de la suppression");
     }
   };
 
@@ -104,6 +80,7 @@ export default function Receptionists() {
         <Header />
         <main className="flex-1 overflow-y-auto p-6">
           <div className="max-w-7xl mx-auto">
+            {/* HEADER */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-4">
               <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
                 Réceptionnistes
@@ -131,11 +108,16 @@ export default function Receptionists() {
               </div>
             </div>
 
+            {/* TABLE */}
             {loading ? (
               <div className="text-center py-10 text-gray-500">Chargement…</div>
+            ) : error ? (
+              <div className="text-center py-10 text-red-500">
+                Erreur lors du chargement
+              </div>
             ) : filtered.length === 0 ? (
               <div className="text-center py-10 text-gray-500">
-                Aucun utilisateur trouvé
+                Aucun réceptionniste trouvé
               </div>
             ) : (
               <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-800">
@@ -150,7 +132,7 @@ export default function Receptionists() {
                     </tr>
                   </thead>
                   <tbody>
-                    {filtered.map((u) => (
+                    {filtered.map((u: Receptionist) => (
                       <tr
                         key={u.id}
                         className="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900/30"
@@ -178,7 +160,6 @@ export default function Receptionists() {
                             >
                               <FiEdit2 />
                             </button>
-
                             <button
                               onClick={() => remove(u.id)}
                               className="text-gray-500 hover:text-red-600"

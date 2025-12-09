@@ -65,7 +65,7 @@ let AuthService = class AuthService {
         if (!user) {
             throw new common_1.UnauthorizedException('Invalid credentials');
         }
-        const payload = { username: user.username, sub: user.id, role: user.role };
+        const payload = { username: user.username, sub: user.id, role: user.role, addedBy: user.addedBy };
         return {
             access_token: this.jwtService.sign(payload),
             user,
@@ -77,7 +77,7 @@ let AuthService = class AuthService {
             ...registerDto,
             password: hashedPassword,
         });
-        const payload = { username: user.username, sub: user.id, role: user.role };
+        const payload = { username: user.username, sub: user.id, role: user.role, addedBy: user.addedBy, };
         return {
             access_token: this.jwtService.sign(payload),
             user,

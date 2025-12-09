@@ -29,33 +29,32 @@ let filteredNavItems = [];
 switch (role) {
   case 'SUPERADMIN':
     filteredNavItems = [
-      { label: 'Dashboard', icon: FiHome, path: '/admin' },
+      { label: 'Dashboard', icon: FiHome, path: '/dashSuperAdmin' },
       { label: '+Clinics', icon: MdLocalHospital, path: '/admin/clinics' },
     ];
     break;
 
   case 'ADMIN':
     filteredNavItems = [
-      { label: 'Dashboard', icon: FiHome, path: '/admin' },
+      { label: 'Dashboard', icon: FiHome, path: '/dashboardAdmin' },
       { label: 'Doctors', icon: FiUserPlus, path: '/admin/doctors' },
       { label: 'Receptionists', icon: FiUsers, path: '/admin/receptionists' },
-      { label: 'Patients', icon: FiClipboard, path: '/admin/patients' },
-      { label: 'Settings', icon: FiSettings, path: '/admin/settings' },
+      { label: 'Patients', icon: FiClipboard, path: '/admin/allpatients' },
     ];
     break;
 
   case 'DOCTOR':
     filteredNavItems = [
-      { label: 'Dashboard', icon: FiHome, path: '/doctor' },
+      { label: 'Dashboard', icon: FiHome, path: '/dashboardDoctor' },
       { label: 'My Patients', icon: FiUsers, path: '/doctor/patients' },
     ];
     break;
 
   case 'RECEPTIONIST':
     filteredNavItems = [
-      { label: 'Dashboard', icon: FiHome, path: '/reception' },
-      { label: 'Patients', icon: FiClipboard, path: '/reception/patients' },
-      { label: 'Appointments', icon: FiClipboard, path: '/reception/appointments' },
+      { label: 'Dashboard', icon: FiHome, path: '/dashboardRecep' },
+      { label: 'Patients', icon: FiClipboard, path: '/recep/patients' },
+      { label: 'Appointments', icon: FiClipboard, path: '/recep/appointments' },
     ];
     break;
 
@@ -93,7 +92,7 @@ switch (role) {
 
       {/* Footer */}
       <div className="mt-auto mb-12 text-center text-sm text-gray-400">
-        © 2025 MedCenter
+        © 2025 MedFlow
       </div>
     </div>
   );

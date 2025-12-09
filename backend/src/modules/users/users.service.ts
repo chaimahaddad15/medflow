@@ -60,6 +60,7 @@ export class UsersService {
         role: true,
         createdAt: true,
         updatedAt: true,
+        addedBy: true,
       },
     });
   }
@@ -76,6 +77,7 @@ export class UsersService {
         role: true,
         createdAt: true,
         updatedAt: true,
+        addedBy: true,
       },
     });
 
@@ -107,6 +109,7 @@ export class UsersService {
         role: true,
         createdAt: true,
         updatedAt: true,
+        addedBy: true,
       },
     });
   }
@@ -125,9 +128,26 @@ export class UsersService {
         role: true,
         createdAt: true,
         updatedAt: true,
+        addedBy: true,
       },
     });
 
     return user;
+  }
+  async findByAddedBy(addedBy: string) {
+    return this.prisma.user.findMany({
+      where: { addedBy },
+      select: {
+        id: true,
+        username: true,
+        email: true,
+        firstName: true,
+        lastName: true,
+        role: true,
+        createdAt: true,
+        updatedAt: true,
+        addedBy: true,
+      },
+    });
   }
 }

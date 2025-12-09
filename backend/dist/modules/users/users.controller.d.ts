@@ -25,6 +25,7 @@ export declare class UsersController {
         firstName: string | null;
         lastName: string | null;
         role: import(".prisma/client").$Enums.UserRole;
+        addedBy: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
@@ -35,6 +36,7 @@ export declare class UsersController {
         firstName: string | null;
         lastName: string | null;
         role: import(".prisma/client").$Enums.UserRole;
+        addedBy: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
@@ -45,6 +47,7 @@ export declare class UsersController {
         firstName: string | null;
         lastName: string | null;
         role: import(".prisma/client").$Enums.UserRole;
+        addedBy: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
@@ -55,8 +58,20 @@ export declare class UsersController {
         firstName: string | null;
         lastName: string | null;
         role: import(".prisma/client").$Enums.UserRole;
+        addedBy: string | null;
         id: string;
         createdAt: Date;
         updatedAt: Date;
     }>;
+    findByAddedBy(addedBy: string): Promise<{
+        username: string;
+        email: string | null;
+        firstName: string | null;
+        lastName: string | null;
+        role: import(".prisma/client").$Enums.UserRole;
+        addedBy: string | null;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+    }[]>;
 }

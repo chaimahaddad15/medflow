@@ -19,6 +19,8 @@ import EditDoctor from "./Components/DashboardAdmin/EditDoctor";
 import AddReceptionists from "./Components/DashboardAdmin/AddReceptionists";
 import Receptionists from "./Components/DashboardAdmin/Receptionists";
 import EditReceptionist from "./Components/DashboardAdmin/EditReceptionist";
+import AllPatients from "./Components/DashboardAdmin/AllPatients";
+
 
 import AddPatient from "./Components/DashboardRecep/AddPatient";
 import Patients from "./Components/DashboardRecep/Patients";
@@ -40,6 +42,8 @@ function App() {
         <Route path="/admin/clinics/new" element={<AddClinics />} />
         <Route path="/admin/clinics" element={<Clinics />} />
         <Route path="/admin/clinics/:id/admin/edit" element={<EditClinic />} />
+        <Route path="/admin/allpatients" element={<AllPatients />} />
+
 
         {/* Doctors routes */}
         <Route path="/admin/doctors" element={<Doctors />} />
@@ -52,9 +56,9 @@ function App() {
         <Route path="/admin/receptionists/:id/edit" element={<EditReceptionist />} />
 
         {/* Patients routes */}
-        <Route path="/admin/patients" element={<Patients />} />
-        <Route path="/admin/patients/new" element={<AddPatient />} />
-        <Route path="/admin/patients/:id/edit" element={<EditPatient />} />
+        <Route path="/recep/patients" element={<Patients />} />
+        <Route path="/recep/patients/new" element={<AddPatient />} />
+        <Route path="/recep/patients/:id/edit" element={<EditPatient />} />
       </Route>
     </Routes>
   );

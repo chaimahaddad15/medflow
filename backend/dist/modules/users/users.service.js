@@ -61,6 +61,7 @@ let UsersService = class UsersService {
                 role: true,
                 createdAt: true,
                 updatedAt: true,
+                addedBy: true,
             },
         });
     }
@@ -76,6 +77,7 @@ let UsersService = class UsersService {
                 role: true,
                 createdAt: true,
                 updatedAt: true,
+                addedBy: true,
             },
         });
         if (!user) {
@@ -102,6 +104,7 @@ let UsersService = class UsersService {
                 role: true,
                 createdAt: true,
                 updatedAt: true,
+                addedBy: true,
             },
         });
     }
@@ -118,9 +121,26 @@ let UsersService = class UsersService {
                 role: true,
                 createdAt: true,
                 updatedAt: true,
+                addedBy: true,
             },
         });
         return user;
+    }
+    async findByAddedBy(addedBy) {
+        return this.prisma.user.findMany({
+            where: { addedBy },
+            select: {
+                id: true,
+                username: true,
+                email: true,
+                firstName: true,
+                lastName: true,
+                role: true,
+                createdAt: true,
+                updatedAt: true,
+                addedBy: true,
+            },
+        });
     }
 };
 exports.UsersService = UsersService;

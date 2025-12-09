@@ -39,6 +39,9 @@ let PatientsController = class PatientsController {
     remove(id) {
         return this.patientsService.remove(id);
     }
+    findByAddedBy(userId) {
+        return this.patientsService.findByAddedBy(userId);
+    }
 };
 exports.PatientsController = PatientsController;
 __decorate([
@@ -83,6 +86,13 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], PatientsController.prototype, "remove", null);
+__decorate([
+    (0, common_1.Get)('added-by/:userId'),
+    __param(0, (0, common_1.Param)('userId')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], PatientsController.prototype, "findByAddedBy", null);
 exports.PatientsController = PatientsController = __decorate([
     (0, common_1.Controller)('/patients'),
     __metadata("design:paramtypes", [patients_service_1.PatientsService])

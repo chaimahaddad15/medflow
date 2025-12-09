@@ -2,11 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FiSearch, FiPlus, FiEdit2, FiTrash2 } from "react-icons/fi";
 import { toast } from "react-hot-toast";
-import axios from "axios";
 import clsx from "clsx";
 import Swal from "sweetalert2";
 import Sidebar from "../Layout/Sidebar";
 import Header from "../Layout/Header";
+import { useUsersByAddedBy } from "../../hooks/useUsersByAddedBy";
+import axios from "axios";
 
 interface Doctor {
   id: number;
@@ -16,85 +17,40 @@ interface Doctor {
   lastName?: string;
   role: string;
   createdAt: string;
-  createdById: number;
+  addedBy: string;
 }
 
 export default function Doctors() {
   const nav = useNavigate();
-  const [doctors, setDoctors] = useState<Doctor[]>([]);
-  const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("");
 
-  // 🔹 TOKEN
+  // 🔹 CURRENT USER
+  const currentUser = JSON.parse(localStorage.getItem("user") || "{}");
+  const currentUserId = currentUser?.id?.toString() || ""; // ensure string
   const token = localStorage.getItem("token");
 
   const axiosInstance = axios.create({
     baseURL: "http://127.0.0.1:5000/api",
-    headers: {
-      Authorization: token ? `Bearer ${token}` : "",
-    },
+    headers: { Authorization: token ? `Bearer ${token}` : "" },
   });
 
-  // 🔹 CURRENT USER FROM LOCALSTORAGE
-  const currentUser = (() => {
-    try {
-      return JSON.parse(localStorage.getItem("user") || "{}");
-    } catch {
-      return {};
-    }
-  })();
+  // 🔹 FETCH USERS ADDED BY CURRENT USER
+  const { data: users = [], loading, error, refetch } = useUsersByAddedBy(currentUserId);
 
-  const currentUserId = currentUser?.id || null;
-  console.log("Current User ID:", currentUserId);
-
-  // 🔹 FETCH DOCTORS
-  const fetchDoctors = async () => {
-    try {
-      const { data } = await axiosInstance.get("/users");
-
-      console.log(
-        "All DOCTORS from backend:",
-        data.filter((u: any) => u.role === "DOCTOR")
-      );
-
-      const filteredDoctors = data
-        .filter(
-          (user: any) =>
-            user.role === "DOCTOR" &&
-            String(user.createdById) === String(currentUserId)
-        )
-        .map((user: any) => ({
-          id: user.id,
-          username: user.username,
-          email: user.email,
-          firstName: user.firstName,
-          lastName: user.lastName,
-          role: user.role,
-          createdAt: user.createdAt,
-          createdById: user.createdById,
-        }));
-
-      setDoctors(filteredDoctors);
-    } catch (err) {
-      console.error(err);
-      toast.error("Impossible de charger les docteurs");
-    } finally {
-      setLoading(false);
-    }
-  };
-
+  // Refetch when current user ID changes
   useEffect(() => {
-    fetchDoctors();
-  }, []);
+    if (currentUserId) refetch();
+  }, [currentUserId]);
 
-  // 🔹 SEARCH FILTER
+  // 🔹 FILTER ONLY DOCTORS + SEARCH
   const filtered = useMemo(() => {
     const q = filter.trim().toLowerCase();
-    if (!q) return doctors;
-    return doctors.filter((d) =>
-      (d.username + " " + d.email).toLowerCase().includes(q)
-    );
-  }, [doctors, filter]);
+    return users
+      .filter((u: Doctor) => u.role === "DOCTOR") // <-- only doctors
+      .filter((u: Doctor) =>
+        q ? (u.username + " " + u.email).toLowerCase().includes(q) : true
+      );
+  }, [filter, users]);
 
   // 🔹 DELETE DOCTOR
   const remove = async (id: number) => {
@@ -109,15 +65,15 @@ export default function Doctors() {
       cancelButtonText: "Annuler",
     });
 
-    if (result.isConfirmed) {
-      try {
-        await axiosInstance.delete(`/users/${id}`);
-        toast.success("Docteur supprimé");
-        setDoctors((prev) => prev.filter((u) => u.id !== id));
-      } catch (err: any) {
-        console.error(err.response?.data || err.message);
-        toast.error("Erreur lors de la suppression");
-      }
+    if (!result.isConfirmed) return;
+
+    try {
+      await axiosInstance.delete(`/users/${id}`);
+      toast.success("Docteur supprimé");
+      refetch();
+    } catch (err: any) {
+      console.error(err);
+      toast.error("Erreur lors de la suppression");
     }
   };
 
@@ -126,11 +82,11 @@ export default function Doctors() {
       <Sidebar />
       <div className="flex-1 flex flex-col lg:pl-64">
         <Header />
+
         <main className="flex-1 overflow-y-auto p-6">
           <div className="max-w-7xl mx-auto">
-
             {/* HEADER */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8">
               <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
                 Docteurs
               </h1>
@@ -145,7 +101,7 @@ export default function Doctors() {
                     className={clsx(
                       "pl-10 pr-4 py-2 rounded-xl border bg-white dark:bg-gray-800",
                       "border-gray-300 dark:border-gray-700 text-gray-800 dark:text-white",
-                      "focus:ring-2 focus:ring-green-500 focus:outline-none"
+                      "focus:ring-2 focus:ring-green-500"
                     )}
                   />
                 </div>
@@ -162,6 +118,10 @@ export default function Doctors() {
             {/* TABLE */}
             {loading ? (
               <div className="text-center py-10 text-gray-500">Chargement…</div>
+            ) : error ? (
+              <div className="text-center py-10 text-red-500">
+                Erreur lors du chargement
+              </div>
             ) : filtered.length === 0 ? (
               <div className="text-center py-10 text-gray-500">
                 Aucun docteur trouvé
@@ -180,7 +140,7 @@ export default function Doctors() {
                   </thead>
 
                   <tbody>
-                    {filtered.map((u) => (
+                    {filtered.map((u: Doctor) => (
                       <tr
                         key={u.id}
                         className="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900/30"
@@ -206,7 +166,6 @@ export default function Doctors() {
                             <button
                               onClick={() => nav(`/admin/doctors/${u.id}/edit`)}
                               className="text-gray-500 hover:text-green-600"
-                              title="Modifier"
                             >
                               <FiEdit2 />
                             </button>
@@ -214,7 +173,6 @@ export default function Doctors() {
                             <button
                               onClick={() => remove(u.id)}
                               className="text-gray-500 hover:text-red-600"
-                              title="Supprimer"
                             >
                               <FiTrash2 />
                             </button>

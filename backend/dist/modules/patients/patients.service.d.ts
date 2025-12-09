@@ -152,4 +152,21 @@ export declare class PatientsService {
         active: number;
         inactive: number;
     }>;
+    findByAddedBy(userId: string): Promise<{
+        email: string | null;
+        firstName: string;
+        lastName: string;
+        id: string;
+        status: import(".prisma/client").$Enums.PatientStatus;
+        createdAt: Date;
+        updatedAt: Date;
+        phone: string | null;
+        dateOfBirth: Date | null;
+        gender: import(".prisma/client").$Enums.Gender | null;
+        address: string | null;
+        condition: string | null;
+        createdById: string;
+        patientId: string;
+        lastVisit: Date | null;
+    }[]>;
 }
